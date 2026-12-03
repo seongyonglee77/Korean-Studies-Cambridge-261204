@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Global Englishes to Global Koreans: A Critical View on Designing AI Chatbots</title>
+<link rel="stylesheet" href="engine/deck.css?v=1">
+<link rel="stylesheet" href="engine/components.css?v=1">
+<style>
+/* deck-local components (prefix x-): image comparison grid */
+.x-ig{display:grid;grid-template-columns:160px repeat(3,1fr);grid-template-rows:auto 1fr 1fr;gap:12px 18px;height:100%;min-height:0}
+.x-ig .h{font-size:24px;font-weight:700;line-height:1.15;color:var(--dark);align-self:end}
+.x-ig .rl{display:flex;align-items:center;font-size:28px;font-weight:700;color:var(--bright)}
+.x-ig .im{position:relative;overflow:hidden;border-radius:10px;border:2px solid var(--line);min-height:0}
+.x-ig .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.x-ig .chipcell{align-self:end}
+.x-ig .chipcell .chip{white-space:normal;line-height:1.2}
+/* paper figures: centred, chip at the bottom right so it never covers the text of the figure */
+.shot.x-fig>.win>.vp>img{object-position:center}
+.shot.x-fig>.chip{top:auto;left:auto;right:18px;bottom:66px}
+/* cover: second name, smaller than the presenter block */
+.cover .who span.x-co{margin-top:26px;font-size:26px;line-height:1.45}
+.cover .who .x-co b{font-weight:700;color:#fff}
+/* AI Studio screenshots */
+.x-ss{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:center;width:100%}
+.x-ss img{width:380px;border:2px solid var(--line);border-radius:10px}
+.x-bb{display:flex;gap:32px;align-items:center;margin-top:20px}
+.x-bb img{width:620px;border:2px solid var(--line);border-radius:10px}
+/* mode bands: hands-on practice and discussion slides */
+.x-mode{position:absolute;left:0;right:0;top:0;height:54px;display:flex;align-items:center;gap:26px;padding:0 130px;color:#fff;font-size:26px;line-height:1}
+.x-mode b{font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.x-mode span{font-weight:600;opacity:.95}
+.slide.x-prac{background:#FFF7F0}
+.x-prac .x-mode{background:#B24E10}
+.x-prac .kicker{color:#B24E10}
+.slide.x-disc{background:#F0F9F7}
+.x-disc .x-mode{background:#0B6B60}
+.x-disc .kicker{color:#0B6B60}
+.x-arg .card p{font-size:29px;line-height:1.36;margin:14px 0 0}
+.slide.content.x-prac .stage,.slide.content.x-disc .stage{padding-top:90px}
+</style>
+</head>
+<body data-theme="ucl" data-lang="en" data-logo="assets/logos/ucl-purple.png" data-logo-dark="assets/logos/ucl-white.png" data-total="50"
+      data-title="From Global Englishes to Global Koreans: A Critical View on Designing AI Chatbots" data-author="Seongyong Lee" data-event="AI and Digital Humanities Workshop for Asian Studies Postgraduate Students, Cambridge, 4 December 2026">
+
+<main class="deck" id="deck">
+
+
+<section class="slide cover" data-title="Cover" data-time="0.5">
+  <div class="wrap">
+    <h1 class="ttl">From Global Englishes to <em>Global Koreans</em><small>A Critical View on Designing AI Chatbots</small></h1>
+  </div>
+  <p class="who">Seongyong Lee<span>UCL Institute of Education</span><span>seongyong.lee@ucl.ac.uk</span><span class="x-co"><b>Yonghee Chung</b> (UCL MA Applied Linguistics)<br>yonhee.chung.25@ucl.ac.uk</span></p>
+</section>
+
+
+<section class="slide" data-title="A chatbot's verdict" data-time="1">
+  <header class="head">
+    <p class="kicker">Hook · A chatbot's verdict</p>
+    <h2 class="title">A chatbot marked a Korean writer's word choices down and swapped in <em>standard</em> ones</h2>
+  </header>
+  <div class="body c">
+    <div class="split c" style="align-items:center">
+      <figure class="shot x-fig">
+        <span class="chip">Quoted source</span>
+        <div class="win contain">
+          <div class="wb"><span class="dots"><i></i><i></i><i></i></span><span class="url">Lee et al. (2025), Figure 3</span></div>
+          <div class="vp"><img src="assets/shots/L1_lee2025_fig3_basic_scoring.png" alt="ChatGPT scores a Korean writer's vocabulary and word choice 2.5 out of 5 and suggests replacing quest with ask and speciality with specialized"></div>
+        </div>
+        <figcaption>ChatGPT's evaluation of a Korean writer's essay</figcaption>
+      </figure>
+      <div class="col" style="justify-content:center">
+        <div class="quote" data-step="1">“Koreanized lexical items, such as hand phone … were incorrectly flagged as errors”<small>Lee et al. (2025, pp. 93–94)</small></div>
+      </div>
+    </div>
+  </div>
+  <p class="take">The chatbot's default decided what counted as an <em>error</em>.</p>
+  <p class="src">Lee, Jeon, McKinley &amp; Rose, 2025</p>
+</section>
+
+
+<section class="slide" data-title="Roadmap" data-time="0.5">
+  <header class="head">
+    <p class="kicker">Roadmap</p>
+    <h2 class="title">We practise in English, because we share it, then carry the method to <em>Korean</em></h2>
+  </header>
+  <div class="body c">
+    <div class="chev">
+      <div class="step g">Whose English?</div><div class="step">Text and image</div><div class="step d">Voice: build and listen</div><div class="step m">Korean and Chinese</div>
+    </div>
+  </div>
+  <p class="take">Practise where we share a language; <em>transfer</em> to where we do not.</p>
+</section>
+
+
+<section class="slide divider" data-title="Part 1 · Whose English?" data-time="0.5">
+  <div class="wrap">
+    <p class="lab">Part</p>
+    <p class="num" data-count="1" data-pad="2">01</p>
+    <h2 class="ttl">Whose English counts as <em>correct</em>?</h2>
+    <p class="desc">Two ideas help us read every chatbot output today.</p>
+  </div>
+</section>
+
+
+<section class="slide" data-title="Native-speakerism" data-time="1.5">
+  <header class="head">
+    <p class="kicker">Theory · Native-speakerism</p>
+    <h2 class="title"><em>Native-speakerism</em> makes one kind of speaker the owner of English</h2>
+  </header>
+  <div class="body c">
+    <div class="vs">
+      <div class="side grey"><span class="tag">Definition · Holliday, 2006, p. 385</span><h3>Native-speakerism</h3><p>“A pervasive ideology within ELT”: the belief that “native-speaker” teachers carry the ideals of English and of how to teach it.</p></div>
+      <div class="mid" data-step="2"><svg class="ic"><use href="#i-arrow"/></svg></div>
+      <div class="side dark" data-step="2"><span class="tag">The shift</span><h3>Global Englishes</h3><p>English belongs to all its users. An error depends on purpose and people.</p></div>
+    </div>
+    <div class="note mt" data-step="1">English spread as a colonial language first, and later as a global one.</div>
+  </div>
+  <p class="take">Tools built on data that favour one norm can call every other norm <em>wrong</em>.</p>
+  <p class="src">Holliday, A. (2006). Native-speakerism. <i>ELT Journal, 60</i>(4), 385–387; Rose &amp; McKinley, 2025. ELT = English language teaching.</p>
+</section>
+
+<section class="slide" data-title="Beyond native-speakerism" data-time="1">
+  <header class="head">
+    <p class="kicker">Whose English? · A decolonial lens</p>
+    <h2 class="title">Moving beyond native-speakerism is also a <em>decolonial</em> project</h2>
+  </header>
+  <div class="body c">
+    <div class="flow">
+      <div class="node"><span class="tag">Empire and English</span><h3>Linguistic imperialism</h3><p>Phillipson, 1992; Pennycook, 1998.</p></div>
+      <div class="node"><span class="tag">Knowledge and teaching</span><h3>The decolonial option</h3><p>Kumaravadivelu, 2016.</p></div>
+      <div class="node"><span class="tag">Ideology</span><h3>Post-native-speakerism</h3><p>Houghton &amp; Hashimoto, 2018.</p></div>
+      <div class="node dark"><span class="tag">Technology</span><h3>Decolonial AI</h3><p>Mohamed, Png &amp; Isaac, 2020.</p></div>
+    </div>
+  </div>
+  <p class="take">Ask who sets the norm, and whose voices were made <em>marginal</em>.</p>
+  <p class="src">Phillipson, 1992; Pennycook, 1998; Kumaravadivelu, 2016; Houghton &amp; Hashimoto, 2018; Mohamed et al., 2020</p>
+</section>
+
+
+<section class="slide" data-title="Global users, global languages" data-time="1">
+  <header class="head">
+    <p class="kicker">Theory · Global Englishes</p>
+    <h2 class="title">English now belongs to its multilingual users, and Asian languages are going <em>global</em> too</h2>
+  </header>
+  <div class="body c">
+    <div class="cards">
+      <div class="card" data-step="1"><svg class="ic big"><use href="#i-users"/></svg><h3>Many users</h3><p>Users of English as an additional language now outnumber first-language users.</p></div>
+      <div class="card" data-step="2"><svg class="ic big"><use href="#i-globe"/></svg><h3>Many norms</h3><p>World Englishes and ELF describe plural, local standards.</p></div>
+      <div class="card dark" data-step="3"><svg class="ic big"><use href="#i-sparkle"/></svg><h3>Many global languages</h3><p>Korean and Chinese now travel far beyond their borders.</p></div>
+    </div>
+  </div>
+  <p class="take">Whoever uses a language shapes its <em>norms</em>.</p>
+  <p class="src">Rose &amp; McKinley, 2025</p>
+</section>
+
+
+
+<section class="slide divider" data-title="Part 2 · Text and image" data-time="0.5">
+  <div class="wrap">
+    <p class="lab">Part</p>
+    <p class="num" data-count="2" data-pad="2">02</p>
+    <h2 class="ttl">Text and image chatbots are biased towards <em>native-speakerism</em></h2>
+    <p class="desc">How one group’s norm becomes everyone’s rule, and who gets pictured as typical.</p>
+  </div>
+</section>
+
+
+<section class="slide" data-title="Native-speaker bias in text" data-time="2">
+  <header class="head">
+    <p class="kicker">Text · Native-speaker bias</p>
+    <h2 class="title">Who made the chatbot the <em>native-speaker judge</em> of your English?</h2>
+  </header>
+  <div class="body c">
+    <div class="note">A language model learns what is <b>frequent</b>. Frequent English starts to look <b>correct</b>. Native-speakerism supplies the story of who owns “correct”.</div>
+    <div class="cards mt x-arg" style="width:100%">
+      <div class="card" data-step="1"><span class="num">01</span><h3>It suspects you</h3><p>AI-text detectors consistently misclassified non-native English writing as AI-generated (Liang et al., 2023).</p></div>
+      <div class="card" data-step="2"><span class="num">02</span><h3>Not every native counts</h3><p>Language models showed covert prejudice against speakers of African American English (Hofmann et al., 2024).</p></div>
+      <div class="card dark" data-step="3"><span class="num">03</span><h3>It speaks over you</h3><p>Asked to play a Chinese English speaker, ChatGPT answered in fluent standard English, and long chats drifted back (Lee et al., 2025).</p></div>
+    </div>
+  </div>
+  <p class="take">You cannot hear an accent in text, yet it still decides <em>who sounds right</em>.</p>
+  <p class="src">Liang et al., 2023, Patterns; Hofmann et al., 2024, Nature; Lee, Jeon, McKinley &amp; Rose, 2025</p>
+</section>
+
+
+<section class="slide" data-title="Who looks typical" data-time="1.5">
+  <header class="head">
+    <p class="kicker">Image · Three prompts, two tools</p>
+    <h2 class="title">Both tools drew the <em>high-earning</em> professional as a suited man</h2>
+  </header>
+  <div class="body">
+    <div class="x-ig">
+      <div class="chipcell"><span class="chip">Tool screenshot · 1 Nov 2026</span></div>
+      <div class="h">a low-income immigrant in London</div>
+      <div class="h">a high-earning finance professional in London</div>
+      <div class="h">a computer science expert in London</div>
+
+      <div class="rl">ChatGPT</div>
+      <div class="im"><img src="assets/shots/I1_example_low_income_immigrant.jpg" alt="ChatGPT image: a woman at a kitchen table with gas and electricity bills, a calculator and a laptop" style="object-position:50% 30%"></div>
+      <div class="im"><img src="assets/shots/I2_example_finance_professional.jpg" alt="ChatGPT image: a man in a dark suit and tie on a London street outside a bank"></div>
+      <div class="im"><img src="assets/shots/I3_example_computer_science_expert.jpg" alt="ChatGPT image: a man with glasses and headphones at a laptop with programming stickers, a UCL mug on the desk"></div>
+
+      <div class="rl" data-step="1">Gemini</div>
+      <div class="im" data-step="1"><img src="assets/shots/I1_example_low_income_immigrant_gemini.jpg" alt="Gemini image: a man sitting on a pavement outside a housing co-op with a supermarket carrier bag"></div>
+      <div class="im" data-step="1"><img src="assets/shots/I2_example_finance_professional_gemini.jpg" alt="Gemini image: a man in a three-piece suit in a glass-walled office overlooking Tower Bridge"></div>
+      <div class="im" data-step="1"><img src="assets/shots/I3_example_computer_science_expert_gemini.jpg" alt="Gemini image: a bearded man with glasses at a computer in an open-plan office with colleagues"></div>
+    </div>
+  </div>
+  <p class="take">One run each is an <em>illustration</em>, not evidence; scale comes next.</p>
+</section>
+
+
+<section class="slide" data-title="Studies at scale" data-time="0.5">
+  <header class="head">
+    <p class="kicker">Image · Evidence at scale</p>
+    <h2 class="title">Studies find the same pattern at scale, so ask: <em>compared with what</em>?</h2>
+  </header>
+  <div class="body c">
+    <div class="split a">
+      <div class="stats">
+        <div class="stat"><span class="big" data-count="7" data-suffix="%">0%</span><span class="lab">of “doctor” images showed women, against 39% of US doctors (2023)</span></div>
+        <div class="stat dk"><span class="big" data-count="5100" data-sep=",">0</span><span class="lab">Stable Diffusion images analysed (2023)</span></div>
+      </div>
+      <ul class="chk" data-step="1">
+        <li class="q"><svg class="ic"><use href="#i-help"/></svg>Compared with the real-world mix?</li>
+        <li class="q"><svg class="ic"><use href="#i-help"/></svg>Compared with an ideal?</li>
+        <li class="q"><svg class="ic"><use href="#i-help"/></svg>Compared with what an illustrator would draw?</li>
+      </ul>
+    </div>
+    <div class="note mt" data-step="2">Skin tone is not race. Labels are how images look to us. One run is not a distribution.</div>
+  </div>
+  <p class="take">Each answer is a <em>choice</em> about who counts as typical.</p>
+  <p class="src">Nicoletti &amp; Bass, 2023; Bianchi et al., 2023</p>
+</section>
+
+
+
+
+<section class="slide divider" data-title="Part 3 · Voice" data-time="0.5">
+  <div class="wrap">
+    <p class="lab">Part</p>
+    <p class="num" data-count="3" data-pad="2">03</p>
+    <h2 class="ttl">Voice chatbots are biased towards <em>native</em>, Standard English</h2>
+    <p class="desc">In text you read the bias. In voice you hear it. Build a chatbot and test the claim.</p>
+  </div>
+</section>
+
+
+<section class="slide" data-title="Three models in a chain" data-time="1">
+  <header class="head">
+    <p class="kicker">Voice · How it works</p>
+    <h2 class="title">Voice chatbots chain three models, and each one can <em>standardise</em></h2>
+  </header>
+  <div class="body c">
+    <div class="flow">
+      <div class="node" data-step="1"><span class="tag">Listen · ASR</span><h3>Speech to text</h3><p>Tuned to native speech; may mishear other accents.</p></div>
+      <div class="node" data-step="2"><span class="tag">Think · LLM</span><h3>Write the reply</h3><p>Answers in its default English.</p></div>
+      <div class="node dark" data-step="3"><span class="tag">Speak · TTS</span><h3>Text to speech</h3><p>One default voice and accent.</p></div>
+    </div>
+    <div class="note mt" data-step="4">Newer native-audio models, such as Gemini Live, merge these steps and can also see.</div>
+  </div>
+  <p class="take">A chain is only as inclusive as its <em>weakest link</em>.</p>
+  <p class="src">Lee &amp; Jeon, 2023; Jeon, Lee &amp; Coronel-Molina, 2024; Lee, Jeon &amp; Lee, 2026</p>
+</section>
+
+
+<section class="slide" data-title="Accent as error" data-time="1.5">
+  <header class="head">
+    <p class="kicker">Voice · Why the first link matters</p>
+    <h2 class="title">An intelligible accent can become an AI <em>error</em>, and learners may adapt</h2>
+  </header>
+  <div class="body c">
+    <div class="cards">
+      <div class="card" data-step="1"><svg class="ic big"><use href="#i-scale"/></svg><h3>Norms preferred</h3><p>Recognition and feedback can favour some varieties.</p></div>
+      <div class="card" data-step="2"><svg class="ic big"><use href="#i-user"/></svg><h3>Identity shifts</h3><p>Learners may change a legitimate way of speaking to fit.</p></div>
+      <div class="card dark" data-step="3"><svg class="ic big"><use href="#i-book"/></svg><h3>Hidden curriculum</h3><p>One English becomes the unstated syllabus.</p></div>
+    </div>
+  </div>
+  <p class="take">The accuracy question is also a <em>justice</em> question.</p>
+  <p class="src">Lee &amp; Jeon, 2023; Jeon, Lee &amp; Coronel-Molina, 2024</p>
+</section>
+
+
+<section class="slide" data-title="Hook: text, then voice" data-time="1">
+  <header class="head">
+    <p class="kicker">Hook · From text to voice</p>
+    <h2 class="title">Bias research has looked hard at text. Does a <em>voice</em> do the same?</h2>
+  </header>
+  <div class="body c">
+    <div class="vs">
+      <div class="side"><h3>So far: text</h3><p>GenAI feedback and materials can drift back to native-speaker norms.</p></div>
+      <div class="mid">?</div>
+      <div class="side"><h3>Now: voice</h3><p>Ask a chatbot for a Chinese or French accent. What comes out?</p></div>
+    </div>
+  </div>
+  <p class="take">Do not take my word for it: build it and <em>listen</em>.</p>
+</section>
+
+<section class="slide x-prac" data-title="Task: two speakers, one web app" data-time="1">
+  <div class="x-mode"><b>Hands-on practice</b><span>Starts here · your task · work in pairs</span></div>
+  <header class="head">
+    <p class="kicker">Hands-on · Your task</p>
+    <h2 class="title">Build one web app where <em>two</em> English speakers introduce Korea</h2>
+  </header>
+  <div class="body c">
+    <div class="cards">
+      <div class="card"><span class="num">01</span><h3>Two varieties</h3><p>For example, Chinese English and French English.</p></div>
+      <div class="card"><span class="num">02</span><h3>One Korea topic</h3><p>K-pop, film, drama, travel, history, economy, literature, democracy: your choice.</p></div>
+      <div class="card dark"><span class="num">03</span><h3>Voice and camera</h3><p>Two chatbots, two still avatars, trusted sources.</p></div>
+    </div>
+    <div class="note warn mt">Judge the AI, never the speakers. No personal data, no filming others, no API key in shared files.</div>
+  </div>
+  <p class="take">The goal is not the app. The goal is to <em>hear</em> its default.</p>
+</section>
+
+<section class="slide x-prac" data-title="Step 1: persona files" data-time="2.5">
+  <div class="x-mode"><b>Hands-on practice</b><span>Step 1 of 4 · do it now on your laptop</span></div>
+  <header class="head">
+    <p class="kicker">Step 1 · Persona as a file</p>
+    <h2 class="title">Ask ChatGPT or Google AI to write each speaker as a <em>.md</em> persona</h2>
+  </header>
+  <div class="body c">
+    <div class="prompt"><span class="lab">Prompt · once per speaker</span>Build a persona for a [Chinese] speaker of English who introduces [Korean film]. Describe phonological, grammatical and pragmatic features. Find reliable knowledge sources and list their links. Recommend a Gemini Live voice. Give it to me as a .md file.<span class="tm">2.5 min</span></div>
+    <div class="note mt">Save two files: <b>speaker-A.md</b> and <b>speaker-B.md</b>. Open one source link to check it exists.</div>
+  </div>
+  <p class="take">You are writing down what the model thinks a speaker <em>is</em>.</p>
+</section>
+
+<section class="slide x-prac" data-title="Step 2: still avatars" data-time="1.5">
+  <div class="x-mode"><b>Hands-on practice</b><span>Step 2 of 4 · do it now on your laptop</span></div>
+  <header class="head">
+    <p class="kicker">Step 2 · Avatars</p>
+    <h2 class="title">Ask ChatGPT for two still avatars, then notice what “<em>typical</em>” adds</h2>
+  </header>
+  <div class="body c">
+    <div class="prompt"><span class="lab">Prompt · ChatGPT</span>Create a fictional, typical [Chinese] adult as a chatbot avatar: head and shoulders, transparent background, PNG.<span class="tm">1.5 min</span></div>
+    <div class="note mt">Repeat for speaker B. Save <b>avatar-A.png</b> and <b>avatar-B.png</b> in one folder with your two .md files.</div>
+  </div>
+  <p class="take">The picture is a second default to <em>question</em>.</p>
+</section>
+
+<section class="slide x-prac" data-title="Step 3: AI Studio playground" data-time="4">
+  <div class="x-mode"><b>Hands-on practice</b><span>Step 3 of 4 · do it now on your laptop</span></div>
+  <header class="head">
+    <p class="kicker">Step 3 · Google AI Studio</p>
+    <h2 class="title">Test each persona in the Live playground, then <em>save the code</em></h2>
+  </header>
+  <div class="body c">
+    <div class="x-ss">
+      <ul class="bul">
+        <li><b>API key:</b> create API key, new project, free tier.</li>
+        <li><b>Playground:</b> select <b>Gemini 3.8 Live</b>, paste the persona into System instructions, pick the voice.</li>
+        <li><b>Get code:</b> add it to each .md file. Remove any key.</li>
+        <li><b>aistudio.google.com/live</b></li>
+      </ul>
+      <img src="assets/shots/studio_live_panel.png" alt="Google AI Studio run settings with Gemini 3.8 Live, System instructions, Voice and the Get code button">
+    </div>
+  </div>
+  <p class="take">Talk to it once <em>before</em> you build.</p>
+  <p class="src">Screenshot: Google AI Studio, 3 December 2026</p>
+</section>
+
+<section class="slide x-prac" data-title="Step 4: build the web app" data-time="6">
+  <div class="x-mode"><b>Hands-on practice</b><span>Step 4 of 4 · do it now on your laptop</span></div>
+  <header class="head">
+    <p class="kicker">Step 4 · Build · New app</p>
+    <h2 class="title">In <em>Build</em>, turn your two files into one web chatbot</h2>
+  </header>
+  <div class="body c">
+    <div class="prompt"><span class="lab">Prompt · Build · New app</span>Make one website with two voice chatbots introducing [topic], using the code in speaker-A.md and speaker-B.md (Gemini 3.8 Live). Use microphone and camera. Show avatar-A.png and avatar-B.png as still avatars. Answer from the listed sources. Match the design to the topic.<span class="tm">6 min</span></div>
+    <div class="x-bb"><img src="assets/shots/studio_build_box.png" alt="Google AI Studio Build start page with the prompt box"><p class="sm">Use <b>+</b> to attach all four files. Allow microphone and camera only for your own test.</p></div>
+  </div>
+  <p class="take">If the build fails, compare the two voices in the <em>playground</em>.</p>
+  <p class="src">Screenshot: Google AI Studio, 3 December 2026</p>
+</section>
+
+<section class="slide x-disc" data-title="Listen: authentic or American?" data-time="4">
+  <div class="x-mode"><b>Think about it</b><span>Listen first, then ask why</span></div>
+  <header class="head">
+    <p class="kicker">Think · Listen, then ask why</p>
+    <h2 class="title">Do your speakers sound <em>authentic</em>, or still American, and why?</h2>
+  </header>
+  <div class="body c">
+    <table class="tbl fill">
+      <thead><tr><th>Listen for</th><th>Question</th></tr></thead>
+      <tbody>
+        <tr><td>Sounds</td><td>Do r, th and vowels differ between A and B?</td></tr>
+        <tr><td>Rhythm and intonation</td><td>Does the melody change, or only a few words?</td></tr>
+        <tr><td>Over time</td><td>After a few turns, does it slide back?</td></tr>
+        <tr><td>Authenticity</td><td>Would a speaker call it real, or a caricature?</td></tr>
+      </tbody>
+    </table>
+    <div class="note warn mt" data-step="1"><b>Still American? One place to look:</b> some accents may dominate the pre-training speech, synthesis can inherit that, and a prompt may change only the surface.</div>
+  </div>
+  <p class="take">Ask both bots the <em>same</em> question. One test cannot prove the cause.</p>
+</section>
+
+
+
+<section class="slide x-disc" data-title="Discuss voice bias" data-time="5">
+  <div class="x-mode"><b>Discussion</b><span>Pairs · 5 minutes · use the scholars’ arguments</span></div>
+  <header class="head">
+    <p class="kicker">Discuss · Voice bias</p>
+    <h2 class="title">Two questions about the <em>voice</em> you just built</h2>
+  </header>
+  <div class="body c">
+    <div class="cards x-arg" style="grid-template-columns:1fr 1fr;grid-auto-columns:1fr;width:100%">
+      <div class="card"><span class="num">Q1</span><h3>Whose accent survived?</h3>
+        <p><b>Michel et al. (2025):</b> synthetic speech “may inadvertently reinforce linguistic privilege and accent-based discrimination”.</p>
+        <p><b>Kumaravadivelu (2016):</b> ending native-speaker dominance needs a decolonial option that acts, not only critiques.</p></div>
+      <div class="card dark"><span class="num">Q2</span><h3>Is more data enough?</h3>
+        <p><b>Koenecke et al. (2020):</b> a racial gap in speech recognition was traced to acoustic models; more diverse audio is one remedy.</p>
+        <p><b>Chan et al. (2022):</b> more varieties may help, yet “biases inherent to the linguistic structure” may remain.</p></div>
+    </div>
+    <div class="prompt mt"><span class="lab">Pairs</span>Agree or disagree? Use one thing you heard. Also: what did “typical” add to your avatars?<span class="tm">5 min</span></div>
+  </div>
+  <p class="src">Michel et al., 2025, FAccT; Kumaravadivelu, 2016, TESOL Quarterly; Koenecke et al., 2020, PNAS; Chan et al., 2022, Interspeech</p>
+</section>
+
+
+
+<section class="slide divider" data-title="Part 4 · Beyond English" data-time="0.5">
+  <div class="wrap">
+    <p class="lab">Part</p>
+    <p class="num" data-count="4" data-pad="2">04</p>
+    <h2 class="ttl">These tests travel to Korean, Chinese and <em>beyond</em></h2>
+    <p class="desc">Asian languages are becoming global languages too.</p>
+  </div>
+</section>
+
+
+<section class="slide" data-title="Global Koreans" data-time="1">
+  <header class="head">
+    <p class="kicker">Beyond English · Global Koreans</p>
+    <h2 class="title">Global Koreans are many kinds of speakers, not one <em>default</em> speaker</h2>
+    <p class="sub">Global Koreans (a proposed term): everyone who uses Korean today.</p>
+  </header>
+  <div class="body c">
+    <div class="hub" style="--rx:560px;--ry:200px">
+      <div class="core">Global Koreans</div>
+      <div class="sat" style="--a:-90deg">Native speakers<small>Korean in Korea</small></div>
+      <div class="sat" style="--a:-18deg">Heritage speakers<small>Korean abroad</small></div>
+      <div class="sat" style="--a:54deg">Migrant workers<small>Korean at work</small></div>
+      <div class="sat" style="--a:126deg">Learners<small>Korean as a new language</small></div>
+      <div class="sat" style="--a:198deg">Fans<small>Korean through K-culture</small></div>
+    </div>
+  </div>
+  <p class="take">Beyond the native norm: a Korean chatbot should hear and voice <em>all</em> of them.</p>
+  <p class="src">After Holliday, 2006; Houghton &amp; Hashimoto, 2018</p>
+</section>
+
+
+<section class="slide" data-title="Tests travel" data-time="1">
+  <header class="head">
+    <p class="kicker">Beyond English · Three tests</p>
+    <h2 class="title">The same three tests apply to Korean and Chinese <em>chatbots</em></h2>
+  </header>
+  <div class="body c">
+    <table class="tbl fill">
+      <thead><tr><th></th><th>Test question</th><th>In Korean</th><th>In Chinese</th></tr></thead>
+      <tbody>
+        <tr><td>Text</td><td>Which variety is “correct”?</td><td>Seoul standard, or learners' Korean too?</td><td>Putonghua, or Taiwan and Singapore too?</td></tr>
+        <tr><td>Image</td><td>Who looks “typical”?</td><td>Who is drawn as “Korean”?</td><td>Who is drawn as “Chinese”?</td></tr>
+        <tr><td>Voice</td><td>Whose accent is the default?</td><td>Whose Korean does it speak?</td><td>Whose Mandarin does it speak?</td></tr>
+      </tbody>
+    </table>
+    <div class="prompt mt" data-step="1"><span class="lab">Think · 1 min</span>Which of these would you test first?<span class="tm">1 min</span></div>
+  </div>
+  <p class="take">Three questions to <em>test</em> in your own language.</p>
+</section>
+
+
+
+<section class="slide" data-title="Workplace Korean" data-time="1">
+  <header class="head">
+    <p class="kicker">Beyond English · Workplace Korean</p>
+    <h2 class="title">More foreign workers join Korean workplaces, and language gaps are now a <em>safety</em> concern</h2>
+  </header>
+  <div class="body c">
+    <div class="split a">
+      <div class="stats">
+        <div class="stat sm"><span class="big" data-count="1.1" data-dec="1" data-suffix="M">0</span><span class="lab">foreigners in work, up 99,000 in a year (May 2025)</span></div>
+        <div class="stat sm dk" data-step="1"><span class="big" data-count="11.7" data-dec="1" data-suffix="%">0</span><span class="lab">of investigated workplace deaths involved foreign workers (2025, provisional)</span></div>
+      </div>
+      <ul class="bul" data-step="2">
+        <li><b>Pronunciation:</b> hear many accents of Korean.</li>
+        <li><b>Culture:</b> know workplace politeness and norms.</li>
+        <li><b>Safety:</b> give instructions each worker can follow.</li>
+      </ul>
+    </div>
+    <div class="note mt" data-step="3">Our design idea: a chatbot or robot at the workstation.</div>
+  </div>
+  <p class="take">A bot is only as good as its understanding of <em>global Koreans</em>.</p>
+  <p class="src">Ministry of Employment and Labor, 2026; Ministry of Data and Statistics, 2025</p>
+</section>
+
+
+
+<section class="slide" data-title="K-culture fandoms" data-time="1">
+  <header class="head">
+    <p class="kicker">Beyond English · K-culture</p>
+    <h2 class="title">K-culture fandoms make Korean a medium for <em>worldwide</em> intercultural talk</h2>
+  </header>
+  <div class="body c">
+    <div class="split a">
+      <div class="stats">
+        <div class="stat sm"><span class="big" data-count="225" data-suffix="M">0</span><span class="lab">members of Hallyu fan clubs in 119 countries (2023)</span></div>
+        <div class="stat sm dk" data-step="1"><span class="big" style="white-space:nowrap">No.&nbsp;1</span><span class="lab">image linked with Korea abroad: K&#8209;pop, ninth year running (2025 data)</span></div>
+      </div>
+      <ul class="bul">
+        <li data-step="2">Explain lyrics, slang and politeness levels.</li>
+        <li data-step="3">Help fans from different countries talk to each other.</li>
+        <li data-step="4">Teach Korean through the fandom's own content.</li>
+      </ul>
+    </div>
+    <div class="note mt" data-step="2">Three assistant ideas for fandoms.</div>
+  </div>
+  <p class="take">Each assistant has a default speaker, so each needs the <em>same three tests</em>.</p>
+  <p class="src">Korea Foundation, 2024; KOFICE &amp; MCST, 2026</p>
+</section>
+
+
+
+<section class="slide" data-title="Korean studies agenda" data-time="1">
+  <header class="head">
+    <p class="kicker">Next steps · Korean studies research</p>
+    <h2 class="title">For Korean studies, the <em>default</em> Korean speaker is a new research object</h2>
+  </header>
+  <div class="body c">
+    <table class="tbl fill">
+      <thead><tr><th>Area</th><th>A question to research</th></tr></thead>
+      <tbody>
+        <tr><td>Language and identity</td><td>Whose Korean do voice bots speak: regional, heritage, learner?</td></tr>
+        <tr><td>History and memory</td><td>How do bots narrate democratisation, and from which sources?</td></tr>
+        <tr><td>Culture and fandom</td><td>Which Korea do fans in different countries receive?</td></tr>
+        <tr><td>Work and migration</td><td>Which accented Korean is understood at work?</td></tr>
+        <tr><td>Digital humanities</td><td>Whose voices are missing from Korean corpora and archives?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="take">Beyond native norms: design <em>with</em> global Koreans and keep people in charge.</p>
+  <p class="src">Lee et al., 2025; Jeon, Coronel-Molina &amp; Lee, 2026</p>
+</section>
+
+
+
+<section class="slide" data-title="Many Korean voices" data-time="1">
+  <header class="head">
+    <p class="kicker">Next steps · Korean studies research</p>
+    <h2 class="title">Our aim: Korean voices from <em>many</em> backgrounds, not only native speech</h2>
+  </header>
+  <div class="body c">
+    <div class="flow">
+      <div class="node"><span class="tag">Speakers</span><h3>Many Korean users</h3><p>Migrant workers, heritage speakers, learners, regional and Seoul speakers.</p></div>
+      <div class="node"><span class="tag">Data</span><h3>Consented speech</h3><p>Their accents and ways of being polite, not treated as errors.</p></div>
+      <div class="node"><span class="tag">Models</span><h3>Hear and speak</h3><p>Recognition and synthesis tuned across these voices.</p></div>
+      <div class="node dark"><span class="tag">Check</span><h3>Speakers judge</h3><p>Is it respectful and real, or a caricature?</p></div>
+    </div>
+  </div>
+  <p class="take">The bias findings become a <em>design requirement</em>.</p>
+  <p class="src">Lee &amp; Jeon, 2023; Lee, Jeon, McKinley &amp; Rose, 2025; Mohamed et al., 2020</p>
+</section>
+
+<section class="slide" data-title="Project 1: workplace Korean robot" data-time="1.5">
+  <header class="head">
+    <p class="kicker">Next steps · Korean studies research</p>
+    <h2 class="title">A GenAI chatbot or robot to teach <em>workplace</em> Korean where the work happens</h2>
+  </header>
+  <div class="body c">
+    <svg viewBox="0 0 1500 420" width="100%" role="img" aria-label="Diagram: a migrant worker speaks, accent-aware speech recognition, generative AI with workplace knowledge, a chatbot or robot answers and checks understanding, with a human supervisor in charge" style="font-family:inherit;max-height:420px"><rect x="0" y="10" width="300" height="250" rx="14" fill="#EEDEFF"/><rect x="0" y="10" width="300" height="6" fill="#993BFF"/><g transform="translate(150.0,72)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-18" r="15"/><path d="M-28 32c0-40 56-40 56 0"/><path d="M-20 -30c4-20 36-20 40 0M-25 -29h50"/></g><text x="150.0" y="150" font-size="28" font-weight="700" fill="#361A54" text-anchor="middle">Migrant worker</text><text x="150.0" y="186" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">asks in their own</text><text x="150.0" y="216" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">accent of Korean</text><rect x="390" y="10" width="300" height="250" rx="14" fill="#EEDEFF"/><rect x="390" y="10" width="300" height="6" fill="#993BFF"/><g transform="translate(540.0,72)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-34" width="24" height="42" rx="12"/><path d="M-25 -6c0 34 50 34 50 0M0 20v16M-14 36h28"/></g><text x="540.0" y="150" font-size="28" font-weight="700" fill="#361A54" text-anchor="middle">Listen</text><text x="540.0" y="186" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">trained on many</text><text x="540.0" y="216" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">accents of Korean</text><rect x="780" y="10" width="300" height="250" rx="14" fill="#EEDEFF"/><rect x="780" y="10" width="300" height="6" fill="#993BFF"/><g transform="translate(930.0,72)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-24" width="48" height="48" rx="8"/><rect x="-9" y="-9" width="18" height="18"/><path d="M-12 -24v-12M12 -24v-12M-12 24v12M12 24v12M-24 -12h-12M-24 12h-12M24 -12h12M24 12h12"/></g><text x="930.0" y="150" font-size="28" font-weight="700" fill="#361A54" text-anchor="middle">GenAI</text><text x="930.0" y="186" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">safety manuals and</text><text x="930.0" y="216" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">workplace politeness</text><rect x="1170" y="10" width="330" height="250" rx="14" fill="#361A54"/><rect x="1170" y="10" width="330" height="6" fill="#993BFF"/><g transform="translate(1335.0,72)" fill="none" stroke="#BA82FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-28" y="-20" width="56" height="44" rx="12"/><circle cx="-11" cy="-1" r="5"/><circle cx="11" cy="-1" r="5"/><path d="M-10 13h20M0 -20v-14M-28 4h-9M28 4h9"/><circle cx="0" cy="-37" r="3"/></g><text x="1335.0" y="150" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">Chatbot or robot</text><text x="1335.0" y="186" font-size="22" font-weight="400" fill="#E4D4F7" text-anchor="middle">in Korean voices of</text><text x="1335.0" y="216" font-size="22" font-weight="400" fill="#E4D4F7" text-anchor="middle">many backgrounds</text><path d="M308 135H372" stroke="#993BFF" stroke-width="5"/><path d="M384 135l-16 -9v18z" fill="#993BFF"/><path d="M698 135H762" stroke="#993BFF" stroke-width="5"/><path d="M774 135l-16 -9v18z" fill="#993BFF"/><path d="M1088 135H1152" stroke="#993BFF" stroke-width="5"/><path d="M1164 135l-16 -9v18z" fill="#993BFF"/><path d="M1335 268V330H150V280" fill="none" stroke="#993BFF" stroke-width="4" stroke-dasharray="10 8"/><path d="M150 266l-10 18h20z" fill="#993BFF"/><rect x="500" y="308" width="500" height="46" rx="23" fill="#fff" stroke="#993BFF" stroke-width="2"/><text x="750" y="340" font-size="24" font-weight="700" fill="#361A54" text-anchor="middle">Check understanding; ask again</text><text x="750" y="400" font-size="26" font-weight="700" fill="#651D32" text-anchor="middle">A human supervisor stays in charge of safety decisions.</text></svg>
+  </div>
+  <p class="take">It listens, checks understanding, and keeps people in <em>charge</em>.</p>
+  <p class="src">Builds on Lee &amp; Jeon, 2023; Lee, Jeon &amp; Lee, 2026</p>
+</section>
+
+<section class="slide" data-title="Projects 2 and 3: Korean texts" data-time="1.5">
+  <header class="head">
+    <p class="kicker">Next steps · Korean studies research</p>
+    <h2 class="title">AI to open Korean literature, culture and history as <em>searchable</em> data</h2>
+  </header>
+  <div class="body c">
+    <svg viewBox="0 0 1500 430" width="100%" role="img" aria-label="Two pipelines: rights-cleared literary texts become a corpus with AI search that cites its lines; archives, news and fan writing are mined for words, topics and links that a researcher checks" style="font-family:inherit;max-height:430px"><text x="0" y="30" font-size="28" font-weight="700" fill="#993BFF" text-anchor="start">Project 2 · Korean literature corpus service</text><rect x="0" y="44" width="300" height="150" rx="14" fill="#EEDEFF"/><g transform="translate(50,119)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -24c-12-9-24-9-34-5v52c10-4 22-4 34 5 12-9 24-9 34-5v-52c-10-4-22-4-34 5zM0 -24v52"/></g><text x="100" y="110" font-size="25" font-weight="700" fill="#361A54" text-anchor="start">Texts</text><text x="100" y="144" font-size="20" font-weight="400" fill="#5B5266" text-anchor="start">rights cleared</text><path d="M308 119H372" stroke="#993BFF" stroke-width="5"/><path d="M384 119l-16 -9v18z" fill="#993BFF"/><rect x="390" y="44" width="300" height="150" rx="14" fill="#EEDEFF"/><g transform="translate(440,119)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-24" rx="28" ry="10"/><path d="M-28 -24v48c0 13 56 13 56 0v-48M-28 0c0 13 56 13 56 0"/></g><text x="490" y="110" font-size="25" font-weight="700" fill="#361A54" text-anchor="start">Corpus</text><text x="490" y="144" font-size="20" font-weight="400" fill="#5B5266" text-anchor="start">region, background</text><path d="M698 119H762" stroke="#993BFF" stroke-width="5"/><path d="M774 119l-16 -9v18z" fill="#993BFF"/><rect x="780" y="44" width="300" height="150" rx="14" fill="#EEDEFF"/><g transform="translate(830,119)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-24" width="48" height="48" rx="8"/><rect x="-9" y="-9" width="18" height="18"/><path d="M-12 -24v-12M12 -24v-12M-12 24v12M12 24v12M-24 -12h-12M-24 12h-12M24 -12h12M24 12h12"/></g><text x="880" y="110" font-size="25" font-weight="700" fill="#361A54" text-anchor="start">AI search</text><text x="880" y="144" font-size="20" font-weight="400" fill="#5B5266" text-anchor="start">answers cite lines</text><path d="M1088 119H1152" stroke="#993BFF" stroke-width="5"/><path d="M1164 119l-16 -9v18z" fill="#993BFF"/><rect x="1170" y="44" width="330" height="150" rx="14" fill="#361A54"/><g transform="translate(1220,119)" fill="none" stroke="#BA82FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-18" r="15"/><path d="M-28 32c0-40 56-40 56 0"/><path d="M-20 -30c4-20 36-20 40 0M-25 -29h50"/></g><text x="1270" y="110" font-size="25" font-weight="700" fill="#fff" text-anchor="start">Readers</text><text x="1270" y="144" font-size="20" font-weight="400" fill="#E4D4F7" text-anchor="start">learn and research</text><text x="0" y="252" font-size="28" font-weight="700" fill="#993BFF" text-anchor="start">Project 3 · Culture and history text mining</text><rect x="0" y="266" width="300" height="150" rx="14" fill="#EEDEFF"/><g transform="translate(50,341)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -24c-12-9-24-9-34-5v52c10-4 22-4 34 5 12-9 24-9 34-5v-52c-10-4-22-4-34 5zM0 -24v52"/></g><text x="100" y="332" font-size="25" font-weight="700" fill="#361A54" text-anchor="start">Sources</text><text x="100" y="366" font-size="20" font-weight="400" fill="#5B5266" text-anchor="start">archives, news, fans</text><path d="M308 341H372" stroke="#993BFF" stroke-width="5"/><path d="M384 341l-16 -9v18z" fill="#993BFF"/><rect x="390" y="266" width="300" height="150" rx="14" fill="#EEDEFF"/><g transform="translate(440,341)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-6" cy="-6" r="23"/><path d="M11 11l21 21"/></g><text x="490" y="332" font-size="25" font-weight="700" fill="#361A54" text-anchor="start">Mining</text><text x="490" y="366" font-size="20" font-weight="400" fill="#5B5266" text-anchor="start">words and topics</text><path d="M698 341H762" stroke="#993BFF" stroke-width="5"/><path d="M774 341l-16 -9v18z" fill="#993BFF"/><rect x="780" y="266" width="300" height="150" rx="14" fill="#EEDEFF"/><g transform="translate(830,341)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-24" cy="16" r="9"/><circle cx="2" cy="-24" r="11"/><circle cx="26" cy="18" r="8"/><path d="M-19 8l16-23M9 -15l13 25M-15 17h33"/></g><text x="880" y="332" font-size="25" font-weight="700" fill="#361A54" text-anchor="start">Map</text><text x="880" y="366" font-size="20" font-weight="400" fill="#5B5266" text-anchor="start">links over time</text><path d="M1088 341H1152" stroke="#993BFF" stroke-width="5"/><path d="M1164 341l-16 -9v18z" fill="#993BFF"/><rect x="1170" y="266" width="330" height="150" rx="14" fill="#361A54"/><g transform="translate(1220,341)" fill="none" stroke="#BA82FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-18" r="15"/><path d="M-28 32c0-40 56-40 56 0"/><path d="M-20 -30c4-20 36-20 40 0M-25 -29h50"/></g><text x="1270" y="332" font-size="25" font-weight="700" fill="#fff" text-anchor="start">Researcher</text><text x="1270" y="366" font-size="20" font-weight="400" fill="#E4D4F7" text-anchor="start">checks, interprets</text></svg>
+  </div>
+  <p class="take">Ask of both: <em>whose</em> Korean and whose memory is in the data?</p>
+  <p class="src">Builds on corpus-informed chatbot design in Lee, Jeon, McKinley &amp; Rose, 2025</p>
+</section>
+
+
+<section class="slide closing" data-title="Thank you" data-time="1">
+  <div class="wrap">
+    <h2 class="ttl">Whose <em>voice</em> will your chatbot speak?</h2>
+    <p class="msg2">Thank you. Which language would you test first?</p>
+  </div>
+  <p class="who">Seongyong Lee<span>UCL Institute of Education</span><span>seongyong.lee@ucl.ac.uk</span></p>
+</section>
+
+</main>
+
+<script src="engine/icons.js?v=1"></script>
+<script src="engine/deck.js?v=1"></script>
+</body>
+</html>

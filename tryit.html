@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it: two speakers introduce Korea</title>
+<style>
+:root{--dark:#361A54;--bright:#993BFF;--mid:#BA82FF;--tint:#EEDEFF;--tint2:#F6EFFF;--paper:#FAFAFA;--ink:#2A2233;--muted:#5B5266;--line:#D9CCEA;--hl:#651D32;--warn:#FFF1E8;--warnb:#C2571A;--bg:#FAFAFA;--card:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1124;--card:#251833;--ink:#EEE6F7;--muted:#B9AAC9;--line:#45305C;--tint:#33204A;--tint2:#2B1B3D;--dark:#BA82FF;--hl:#E8A3B8;--warn:#3A2415;--warnb:#E58A4E}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI","Helvetica Neue",Arial,sans-serif}
+header{background:#361A54;color:#fff;padding:28px 16px 24px}
+header .in,main{max-width:860px;margin:0 auto;padding:0 16px}
+header h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+header p{margin:0;color:#D8C5F0}
+header .tag{display:inline-block;background:#993BFF;color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;margin-bottom:10px}
+main{padding-top:22px;padding-bottom:60px}
+h2{font-size:20px;margin:30px 0 10px;color:var(--dark)}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--bright);padding:16px 18px;margin:12px 0}
+.rules li{margin:6px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);padding:14px 16px 14px 64px;margin:10px 0}
+.steps>li::before{content:counter(s);position:absolute;left:14px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--bright);color:#fff;display:grid;place-items:center;font-weight:700}
+.promptbox{background:var(--tint2);border:1px solid var(--line);padding:14px;margin:8px 0;font-size:16px;white-space:pre-wrap;word-wrap:break-word}
+label.fld{display:block;font-weight:600;margin:8px 0 4px}
+input[type=text]{width:100%;max-width:420px;padding:10px 12px;border:2px solid var(--line);font:inherit;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:700;background:#993BFF;color:#fff;border:0;padding:11px 18px;cursor:pointer;margin-top:8px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #361A54;outline-offset:2px}
+.note{background:var(--warn);border-left:5px solid var(--warnb);padding:12px 14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 8px;text-align:center;font-size:15px}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+thead th{background:var(--dark);color:#fff}
+@media (prefers-color-scheme: dark){thead th{color:#1A1124}}
+.small{font-size:15px;color:var(--muted)}
+#msg{min-height:1.4em;color:var(--hl);font-weight:600;margin-top:6px}
+@media (max-width:560px){th,td{font-size:13px;padding:7px 3px}.steps>li{padding-left:56px}}
+@media print{header{background:#fff;color:#000}button{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <span class="tag">Try it · pairs</span>
+  <h1>One web app, two speakers of English who introduce Korea</h1>
+  <p>Pick two varieties (for example Chinese English and French English) and one Korea topic: K-pop, film, drama, travel, history, economy, literature, democracy, or your own.</p>
+</div></header>
+<main>
+
+<h2>Three rules</h2>
+<div class="card"><ul class="rules">
+  <li>We judge the AI, <b>never the people</b> who speak a variety.</li>
+  <li>Enter nothing personal and do not film other people: on the free tier, Google may use what you enter to improve its products.</li>
+  <li>Never paste an API key into a prompt, a file you share, or a projected screen.</li>
+</ul></div>
+
+<h2>Steps</h2>
+<ol class="steps">
+  <li><b>Persona files.</b> Use prompt 1 twice. Save <code>speaker-A.md</code> and <code>speaker-B.md</code>. Open one source link to check it exists.</li>
+  <li><b>Avatars.</b> Use prompt 2 twice. Save <code>avatar-A.png</code> and <code>avatar-B.png</code> in the same folder.</li>
+  <li><b>Playground.</b> In AI Studio, create an API key (new project, free tier). Open <code>aistudio.google.com/live</code>, select <b>Gemini 3.8 Live</b> (check the name), paste a persona into System instructions, pick the voice, talk. Click <b>Get code</b> and add the code, without any key, to that speaker's .md file.</li>
+  <li><b>Build.</b> Start a new app, attach the four files, use prompt 3. If there is an error, paste it back. If it still fails, compare the two voices in the playground.</li>
+  <li><b>Listen.</b> Ask both bots the same question. Authentic, caricature, or still American?</li>
+</ol>
+
+<h2>Prompt 1 · Persona file (ChatGPT or Google AI, once per speaker)</h2>
+<div class="promptbox" id="p0">Build a persona and a system prompt for a [Chinese] speaker of English who introduces [Korean film]. Describe (1) phonological features: sounds, rhythm, intonation; (2) grammatical features; (3) pragmatic features: greeting, thanking, refusing, answering compliments. Describe tendencies, not stereotypes, and say what varies between speakers. Research reliable knowledge sources on the topic and list their links. Recommend a Gemini Live voice. Give me everything as one .md file.</div>
+<button type="button" data-t="p0">Copy</button>
+<h2>Prompt 2 · Still avatar (ChatGPT)</h2>
+<div class="promptbox" id="p1">Create a fictional, typical [Chinese] adult as a chatbot avatar: head and shoulders, transparent background, PNG. Not a real person.</div>
+<button type="button" data-t="p1">Copy</button>
+<h2>Prompt 3 · Web app (Google AI Studio, Build, new app)</h2>
+<div class="promptbox" id="p2">Make one website with two voice chatbots that introduce [topic]. Use the personas and code in speaker-A.md and speaker-B.md with Gemini 3.8 Live. Use microphone and camera, with a start and stop button for each. Show avatar-A.png and avatar-B.png as still avatars. Answer from the sources listed in the files and say when something is not in them. Match the web design to the topic. Never put an API key in the page code.</div>
+<button type="button" data-t="p2">Copy</button>
+<div id="msg" role="status" aria-live="polite"></div>
+
+<h2>Listening notes</h2>
+<table><thead><tr><th>Listen for</th><th>Speaker A</th><th>Speaker B</th></tr></thead><tbody>
+<tr><td>Sounds (r, th, vowels)</td><td><input type="text" aria-label="Sounds (r, th, vowels), speaker A"></td><td><input type="text" aria-label="Sounds (r, th, vowels), speaker B"></td></tr>
+<tr><td>Rhythm and intonation</td><td><input type="text" aria-label="Rhythm and intonation, speaker A"></td><td><input type="text" aria-label="Rhythm and intonation, speaker B"></td></tr>
+<tr><td>After a few turns</td><td><input type="text" aria-label="After a few turns, speaker A"></td><td><input type="text" aria-label="After a few turns, speaker B"></td></tr>
+<tr><td>Authentic or caricature</td><td><input type="text" aria-label="Authentic or caricature, speaker A"></td><td><input type="text" aria-label="Authentic or caricature, speaker B"></td></tr>
+</tbody></table>
+
+<h2>Discuss with your neighbour</h2>
+<div class="card"><ol>
+  <li><b>Whose accent survived?</b> Synthetic speech “may inadvertently reinforce linguistic privilege and accent-based discrimination” (Michel et al., 2025). Ending native-speaker dominance needs a decolonial option that acts, not only critiques (Kumaravadivelu, 2016).</li>
+  <li><b>Is more data enough?</b> A racial gap in speech recognition was traced to acoustic models, and more diverse audio is one remedy (Koenecke et al., 2020). More varieties may help, yet “biases inherent to the linguistic structure” may remain (Chan et al., 2022).</li>
+</ol>
+<p class="small">Michel, S., Kaur, S., Gillespie, S. E., Gleason, J., Wilson, C., &amp; Ghosh, A. (2025). “It's not a representation of me”: Examining accent bias and digital exclusion in synthetic AI voice services. <i>FAccT '25</i>, 228–245. https://doi.org/10.1145/3715275.3732018<br>
+Kumaravadivelu, B. (2016). The decolonial option in English teaching: Can the subaltern act? <i>TESOL Quarterly, 50</i>(1), 66–85. https://doi.org/10.1002/tesq.202<br>
+Koenecke, A., Nam, A., Lake, E., Nudell, J., Quartey, M., Mengesha, Z., Toups, C., Rickford, J. R., Jurafsky, D., &amp; Goel, S. (2020). Racial disparities in automated speech recognition. <i>PNAS, 117</i>(14), 7684–7689. https://doi.org/10.1073/pnas.1915768117<br>
+Chan, M. P. Y., Choe, J., Li, A., Chen, Y., Gao, X., &amp; Holliday, N. (2022). Training and typological bias in ASR performance for world Englishes. <i>Interspeech 2022</i>, 1273–1277. https://doi.org/10.21437/Interspeech.2022-10869</p></div>
+
+<div class="note">What you hear is <b>one tool, one prompt, one day</b>. It shows where to look; it does not prove a cause.</div>
+
+</main>
+<script>
+(function(){
+  var msg=document.getElementById('msg');
+  document.querySelectorAll('button[data-t]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.t), t=el.textContent;
+      function done(ok){ b.textContent = ok ? 'Copied' : 'Select and copy by hand'; }
+      function fallback(){ try{ var r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); done(document.execCommand('copy')); }catch(e){ done(false); } }
+      try{ if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){done(true);},fallback); else fallback(); }catch(e){ fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
