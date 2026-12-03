@@ -38,6 +38,14 @@
 .x-disc .kicker{color:#0B6B60}
 .x-arg .card p{font-size:29px;line-height:1.36;margin:14px 0 0}
 .slide.content.x-prac .stage,.slide.content.x-disc .stage{padding-top:90px}
+/* recent publication: front page capture, summary and robot photo */
+.x-pub{display:grid;grid-template-columns:690px 1fr 240px;gap:36px;align-items:center;width:100%;height:100%;min-height:0}
+.x-pub .pg{width:690px;height:auto;justify-self:start;border:2px solid var(--line);border-radius:8px;box-shadow:0 14px 34px rgba(40,20,70,.14);background:#fff}
+.x-pub ul{font-size:27px;line-height:1.36}
+.x-pub figure{margin:0}
+.x-pub figure img{width:240px;border-radius:10px;border:2px solid var(--line);display:block}
+.x-pub figcaption{margin-top:10px;font-size:19px;line-height:1.3;color:var(--soft)}
+.slide.content .body .x-pub{flex:1}
 </style>
 </head>
 <body data-theme="ucl" data-lang="en" data-logo="assets/logos/ucl-purple.png" data-logo-dark="assets/logos/ucl-white.png" data-total="50"
@@ -50,7 +58,7 @@
   <div class="wrap">
     <h1 class="ttl">From Global Englishes to <em>Global Koreans</em><small>A Critical View on Designing AI Chatbots</small></h1>
   </div>
-  <p class="who">Seongyong Lee<span>UCL Institute of Education</span><span>seongyong.lee@ucl.ac.uk</span><span class="x-co"><b>Yonghee Chung</b> (UCL MA Applied Linguistics)<br>yonhee.chung.25@ucl.ac.uk</span></p>
+  <p class="who">Seongyong Lee<span>UCL Institute of Education</span><span>seongyong.lee@ucl.ac.uk</span><span class="x-co"><b>Yonhee Chung</b> (UCL MA Applied Linguistics)<br>yonhee.chung.25@ucl.ac.uk</span></p>
 </section>
 
 
@@ -562,7 +570,28 @@
   <p class="src">Lee &amp; Jeon, 2023; Lee, Jeon, McKinley &amp; Rose, 2025; Mohamed et al., 2020</p>
 </section>
 
-<section class="slide" data-title="Project 1: workplace Korean robot" data-time="1.5">
+<section class="slide" data-title="Recent publication: educational robot" data-time="1">
+  <header class="head">
+    <p class="kicker">Next steps · Korean studies research</p>
+    <h2 class="title">My recent article: teachers vibe-coded AI agents for an <em>educational robot</em></h2>
+  </header>
+  <div class="body c">
+    <div class="x-pub">
+      <img class="pg" src="assets/shots/P1_lee_kim2026_ijts_front.png" alt="First page of Lee and Kim (2026), Vibe Coding AI Agents for an Educational Robot, International Journal of TESOL Studies, online first">
+      <ul class="bul">
+        <li><b>Study:</b> 8 weeks, 4 pre-service elementary teachers.</li>
+        <li><b>Build:</b> Gemini-powered agents, tested on a Raspberry Pi 5 robot, with slow learners in mind.</li>
+        <li><b>Found:</b> agency grew as they revised prompts, hints, pacing and interaction logic.</li>
+        <li><b>Limits:</b> response delay, intention–output mismatch, unstable behaviour.</li>
+      </ul>
+      <figure><img src="assets/shots/P2_lee_kim2026_robot.png" alt="Bear-shaped robot with a front screen used in the study"><figcaption>The robot (from Figure 1)</figcaption></figure>
+    </div>
+  </div>
+  <p class="take">A robot is only as good as the <em>judgement</em> designed into it.</p>
+  <p class="src">Lee, S., &amp; Kim, S. (2026). <i>International Journal of TESOL Studies</i>, 261101. Online first. https://doi.org/10.58304/ijts.261101</p>
+</section>
+
+<section class="slide" data-title="Project 1: workplace Korean robot" data-time="1">
   <header class="head">
     <p class="kicker">Next steps · Korean studies research</p>
     <h2 class="title">A GenAI chatbot or robot to teach <em>workplace</em> Korean where the work happens</h2>
@@ -571,7 +600,7 @@
     <svg viewBox="0 0 1500 420" width="100%" role="img" aria-label="Diagram: a migrant worker speaks, accent-aware speech recognition, generative AI with workplace knowledge, a chatbot or robot answers and checks understanding, with a human supervisor in charge" style="font-family:inherit;max-height:420px"><rect x="0" y="10" width="300" height="250" rx="14" fill="#EEDEFF"/><rect x="0" y="10" width="300" height="6" fill="#993BFF"/><g transform="translate(150.0,72)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-18" r="15"/><path d="M-28 32c0-40 56-40 56 0"/><path d="M-20 -30c4-20 36-20 40 0M-25 -29h50"/></g><text x="150.0" y="150" font-size="28" font-weight="700" fill="#361A54" text-anchor="middle">Migrant worker</text><text x="150.0" y="186" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">asks in their own</text><text x="150.0" y="216" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">accent of Korean</text><rect x="390" y="10" width="300" height="250" rx="14" fill="#EEDEFF"/><rect x="390" y="10" width="300" height="6" fill="#993BFF"/><g transform="translate(540.0,72)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-34" width="24" height="42" rx="12"/><path d="M-25 -6c0 34 50 34 50 0M0 20v16M-14 36h28"/></g><text x="540.0" y="150" font-size="28" font-weight="700" fill="#361A54" text-anchor="middle">Listen</text><text x="540.0" y="186" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">trained on many</text><text x="540.0" y="216" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">accents of Korean</text><rect x="780" y="10" width="300" height="250" rx="14" fill="#EEDEFF"/><rect x="780" y="10" width="300" height="6" fill="#993BFF"/><g transform="translate(930.0,72)" fill="none" stroke="#993BFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-24" y="-24" width="48" height="48" rx="8"/><rect x="-9" y="-9" width="18" height="18"/><path d="M-12 -24v-12M12 -24v-12M-12 24v12M12 24v12M-24 -12h-12M-24 12h-12M24 -12h12M24 12h12"/></g><text x="930.0" y="150" font-size="28" font-weight="700" fill="#361A54" text-anchor="middle">GenAI</text><text x="930.0" y="186" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">safety manuals and</text><text x="930.0" y="216" font-size="22" font-weight="400" fill="#5B5266" text-anchor="middle">workplace politeness</text><rect x="1170" y="10" width="330" height="250" rx="14" fill="#361A54"/><rect x="1170" y="10" width="330" height="6" fill="#993BFF"/><g transform="translate(1335.0,72)" fill="none" stroke="#BA82FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="-28" y="-20" width="56" height="44" rx="12"/><circle cx="-11" cy="-1" r="5"/><circle cx="11" cy="-1" r="5"/><path d="M-10 13h20M0 -20v-14M-28 4h-9M28 4h9"/><circle cx="0" cy="-37" r="3"/></g><text x="1335.0" y="150" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">Chatbot or robot</text><text x="1335.0" y="186" font-size="22" font-weight="400" fill="#E4D4F7" text-anchor="middle">in Korean voices of</text><text x="1335.0" y="216" font-size="22" font-weight="400" fill="#E4D4F7" text-anchor="middle">many backgrounds</text><path d="M308 135H372" stroke="#993BFF" stroke-width="5"/><path d="M384 135l-16 -9v18z" fill="#993BFF"/><path d="M698 135H762" stroke="#993BFF" stroke-width="5"/><path d="M774 135l-16 -9v18z" fill="#993BFF"/><path d="M1088 135H1152" stroke="#993BFF" stroke-width="5"/><path d="M1164 135l-16 -9v18z" fill="#993BFF"/><path d="M1335 268V330H150V280" fill="none" stroke="#993BFF" stroke-width="4" stroke-dasharray="10 8"/><path d="M150 266l-10 18h20z" fill="#993BFF"/><rect x="500" y="308" width="500" height="46" rx="23" fill="#fff" stroke="#993BFF" stroke-width="2"/><text x="750" y="340" font-size="24" font-weight="700" fill="#361A54" text-anchor="middle">Check understanding; ask again</text><text x="750" y="400" font-size="26" font-weight="700" fill="#651D32" text-anchor="middle">A human supervisor stays in charge of safety decisions.</text></svg>
   </div>
   <p class="take">It listens, checks understanding, and keeps people in <em>charge</em>.</p>
-  <p class="src">Builds on Lee &amp; Jeon, 2023; Lee, Jeon &amp; Lee, 2026</p>
+  <p class="src">Builds on Lee &amp; Jeon, 2023; Lee, Jeon &amp; Lee, 2026; Lee &amp; Kim, 2026</p>
 </section>
 
 <section class="slide" data-title="Projects 2 and 3: Korean texts" data-time="1.5">
