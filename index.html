@@ -71,6 +71,10 @@ body.mode-print .x-vid .vw img{display:block}
 .x-cycle div{background:#EEDEFF;border-radius:12px;padding:14px 20px;border-top:5px solid #993BFF;display:flex;gap:14px;align-items:baseline;font-size:22px;color:#361A54}
 .x-cycle b{font-size:27px}
 .x-cycle .d{background:#361A54;color:#fff}
+.x-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;width:100%}
+.x-facts div{background:#EEDEFF;border-radius:12px;padding:16px 22px;border-top:5px solid #993BFF;display:flex;flex-direction:column;gap:6px;font-size:23px;line-height:1.35;color:#361A54}
+.x-facts b{font-size:29px}
+.x-facts .d{background:#361A54;color:#fff}
 </style>
 </head>
 <body data-theme="ucl" data-lang="en" data-logo="assets/logos/ucl-purple.png" data-logo-dark="assets/logos/ucl-white.png" data-total="50"
@@ -87,43 +91,8 @@ body.mode-print .x-vid .vw img{display:block}
 </section>
 
 
-<section class="slide" data-title="A chatbot's verdict" data-time="1">
-  <header class="head">
-    <p class="kicker">Hook · A chatbot's verdict</p>
-    <h2 class="title">A chatbot marked a Korean writer's word choices down and swapped in <em>standard</em> ones</h2>
-  </header>
-  <div class="body c">
-    <div class="split c" style="align-items:center">
-      <figure class="shot x-fig">
-        <span class="chip">Quoted source</span>
-        <div class="win contain">
-          <div class="wb"><span class="dots"><i></i><i></i><i></i></span><span class="url">Lee et al. (2025), Figure 3</span></div>
-          <div class="vp"><img src="assets/shots/L1_lee2025_fig3_basic_scoring.png" alt="ChatGPT scores a Korean writer's vocabulary and word choice 2.5 out of 5 and suggests replacing quest with ask and speciality with specialized"></div>
-        </div>
-        <figcaption>ChatGPT's evaluation of a Korean writer's essay</figcaption>
-      </figure>
-      <div class="col" style="justify-content:center">
-        <div class="quote" data-step="1">“Koreanized lexical items, such as hand phone … were incorrectly flagged as errors”<small>Lee et al. (2025, pp. 93–94)</small></div>
-      </div>
-    </div>
-  </div>
-  <p class="take">The chatbot's default decided what counted as an <em>error</em>.</p>
-  <p class="src">Lee, Jeon, McKinley &amp; Rose, 2025</p>
-</section>
 
 
-<section class="slide" data-title="Roadmap" data-time="0.5">
-  <header class="head">
-    <p class="kicker">Roadmap</p>
-    <h2 class="title">We practise in English, because we share it, then carry the method to <em>Korean</em></h2>
-  </header>
-  <div class="body c">
-    <div class="chev">
-      <div class="step g">Whose English?</div><div class="step">Text and image</div><div class="step d">Voice: build and listen</div><div class="step m">Korean and Chinese</div>
-    </div>
-  </div>
-  <p class="take">Practise where we share a language; <em>transfer</em> to where we do not.</p>
-</section>
 
 
 <section class="slide divider" data-title="Part 1 · Whose English?" data-time="0.5">
@@ -175,7 +144,7 @@ body.mode-print .x-vid .vw img{display:block}
 <section class="slide" data-title="Beyond native-speakerism" data-time="1">
   <header class="head">
     <p class="kicker">Whose English? · A decolonial lens</p>
-    <h2 class="title">Moving beyond native-speakerism is also a <em>decolonial</em> project</h2>
+    <h2 class="title">Moving beyond native-speakerism is <em>decolonial</em>, for English and other global languages</h2>
   </header>
   <div class="body c">
     <div class="flow">
@@ -184,27 +153,18 @@ body.mode-print .x-vid .vw img{display:block}
       <div class="node"><span class="tag">Ideology</span><h3>Post-native-speakerism</h3><p>Houghton &amp; Hashimoto, 2018.</p></div>
       <div class="node dark"><span class="tag">Technology</span><h3>Decolonial AI</h3><p>Mohamed, Png &amp; Isaac, 2020.</p></div>
     </div>
-  </div>
-  <p class="take">Ask who sets the norm, and whose voices were made <em>marginal</em>.</p>
-  <p class="src">Phillipson, 1992; Pennycook, 1998; Kumaravadivelu, 2016; Houghton &amp; Hashimoto, 2018; Mohamed et al., 2020</p>
-</section>
-
-
-<section class="slide" data-title="Global users, global languages" data-time="0.5">
-  <header class="head">
-    <p class="kicker">Theory · Global Englishes</p>
-    <h2 class="title">English now belongs to its multilingual users, and Asian languages are going <em>global</em> too</h2>
-  </header>
-  <div class="body c">
-    <div class="cards">
-      <div class="card" data-step="1"><svg class="ic big"><use href="#i-users"/></svg><h3>Many users</h3><p>Users of English as an additional language now outnumber first-language users.</p></div>
-      <div class="card" data-step="2"><svg class="ic big"><use href="#i-globe"/></svg><h3>Many norms</h3><p>World Englishes and ELF describe plural, local standards.</p></div>
-      <div class="card dark" data-step="3"><svg class="ic big"><use href="#i-sparkle"/></svg><h3>Many global languages</h3><p>Korean and Chinese now travel far beyond their borders.</p></div>
+    <div class="x-facts">
+      <div data-step="1"><b>Many users</b><span>Additional-language users of English now outnumber first-language users.</span></div>
+      <div data-step="2"><b>Many norms</b><span>World Englishes and ELF describe plural, local standards.</span></div>
+      <div class="d" data-step="3"><b>Many global languages</b><span>Korean and Chinese now travel far beyond their borders.</span></div>
     </div>
   </div>
-  <p class="take">Whoever uses a language shapes its <em>norms</em>.</p>
-  <p class="src">Rose &amp; McKinley, 2025</p>
+  <p class="take">Ask who sets the norm, and whose voices were made <em>marginal</em>.</p>
+  <p class="src">Phillipson, 1992; Pennycook, 1998; Kumaravadivelu, 2016; Houghton &amp; Hashimoto, 2018; Mohamed et al., 2020; Rose &amp; McKinley, 2025. ELF = English as a lingua franca.</p>
 </section>
+
+
+
 
 
 
@@ -483,7 +443,7 @@ body.mode-print .x-vid .vw img{display:block}
   <p class="src">Screenshot: Google AI Studio, 3 December 2026</p>
 </section>
 
-<section class="slide x-disc" data-title="Listen: authentic or American?" data-time="3.5">
+<section class="slide x-disc" data-title="Listen: authentic or American?" data-time="4">
   <div class="x-mode"><b>Think about it</b><span>Listen first, then ask why</span></div>
   <header class="head">
     <p class="kicker">Think · Listen, then ask why</p>
@@ -506,7 +466,7 @@ body.mode-print .x-vid .vw img{display:block}
 
 
 
-<section class="slide x-disc" data-title="Discuss voice bias" data-time="4">
+<section class="slide x-disc" data-title="Discuss voice bias" data-time="5">
   <div class="x-mode"><b>Discussion</b><span>Pairs · 5 minutes · use the scholars’ arguments</span></div>
   <header class="head">
     <p class="kicker">Discuss · Voice bias</p>
@@ -521,7 +481,7 @@ body.mode-print .x-vid .vw img{display:block}
         <p><b>Koenecke et al. (2020):</b> a racial gap in speech recognition was traced to acoustic models; more diverse audio is one remedy.</p>
         <p><b>Chan et al. (2022):</b> more varieties may help, yet “biases inherent to the linguistic structure” may remain.</p></div>
     </div>
-    <div class="prompt mt"><span class="lab">Pairs</span>Agree or disagree? Use one thing you heard. Also: what did “typical” add to your avatars?<span class="tm">4 min</span></div>
+    <div class="prompt mt"><span class="lab">Pairs</span>Agree or disagree? Use one thing you heard. Also: what did “typical” add to your avatars?<span class="tm">5 min</span></div>
   </div>
   <p class="src">Michel et al., 2025, FAccT; Kumaravadivelu, 2016, TESOL Quarterly; Koenecke et al., 2020, PNAS; Chan et al., 2022, Interspeech</p>
 </section>
@@ -605,7 +565,7 @@ body.mode-print .x-vid .vw img{display:block}
 
 
 
-<section class="slide" data-title="K-culture fandoms" data-time="0.5">
+<section class="slide" data-title="K-culture fandoms" data-time="1">
   <header class="head">
     <p class="kicker">Beyond English · K-culture</p>
     <h2 class="title">K-culture fandoms make Korean a medium for <em>worldwide</em> intercultural talk</h2>
