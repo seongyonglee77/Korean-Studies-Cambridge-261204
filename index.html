@@ -48,6 +48,19 @@
 .slide.content .body .x-pub{flex:1}
 /* closing: lift the question so both presenters fit underneath */
 .slide.closing .wrap{bottom:260px}
+/* robot video with translated on-screen text */
+.x-vid{display:grid;grid-template-columns:690px 1fr;gap:40px;width:100%;align-items:center}
+.x-vid .vw{position:relative}
+.x-vid video,.x-vid .vw img{display:block;width:690px;height:588px;object-fit:cover;border-radius:10px;border:2px solid var(--line);background:#000}
+.x-vid .vw img{position:absolute;inset:0;display:none}
+body.mode-print .x-vid video{visibility:hidden}
+body.mode-print .x-vid .vw img{display:block}
+.x-vid .cue{border-left:6px solid var(--line);padding:12px 0 12px 24px;margin:0 0 16px;transition:border-color .3s,background .3s}
+.x-vid .cue.on{border-left-color:var(--bright);background:var(--tint)}
+.x-vid .cue .tag{display:block;margin-bottom:4px}
+.x-vid .cue p{margin:0;font-size:28px;line-height:1.34}
+.x-vid .cred{font-size:21px;line-height:1.35;color:var(--soft);margin:6px 0 0}
+.x-vid .cred b{color:var(--dark)}
 </style>
 </head>
 <body data-theme="ucl" data-lang="en" data-logo="assets/logos/ucl-purple.png" data-logo-dark="assets/logos/ucl-white.png" data-total="50"
@@ -593,6 +606,27 @@
   <p class="src">Lee, S., &amp; Kim, S. (2026). <i>International Journal of TESOL Studies</i>, 261101. Online first. https://doi.org/10.58304/ijts.261101</p>
 </section>
 
+<section class="slide" data-title="Robot video" data-time="1">
+  <header class="head">
+    <p class="kicker">Next steps · Korean studies research</p>
+    <h2 class="title">An embodied agent can <em>act, explain and ask</em> beside the learner</h2>
+  </header>
+  <div class="body c">
+    <div class="x-vid">
+      <div class="vw">
+        <video src="assets/video/robot_streak.mp4" muted playsinline controls preload="none" aria-label="A two-armed robot returns a mineral after a streak test while a screen explains each step in Korean"></video>
+        <img src="assets/video/robot_streak_poster.jpg" alt="A two-armed robot beside a screen that explains a mineral streak test in Korean">
+      </div>
+      <div>
+        <div class="cue" data-from="0" data-to="8"><span class="tag">Acts and explains</span><p>“I am putting the mineral back. Powder colour is steadier than surface colour, so it helps identify minerals.”</p></div>
+        <div class="cue" data-from="8" data-to="17"><span class="tag">Asks</span><p>“Think: does the line left on the streak plate look the same colour as the mineral?”</p></div>
+        <div class="cue" data-from="17" data-to="99"><span class="tag">Hands back</span><p>“I move when I hear what to do next.” Then it returns to its start position.</p></div>
+        <p class="cred"><b>Joint research with Unggi Lee, Korea University</b><br>Part of the UCL–Korea University Strategic Partner Funds. Screen text translated from Korean.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="Project 1: workplace Korean robot" data-time="1">
   <header class="head">
     <p class="kicker">Next steps · Korean studies research</p>
@@ -605,7 +639,7 @@
   <p class="src">Builds on Lee &amp; Jeon, 2023; Lee, Jeon &amp; Lee, 2026; Lee &amp; Kim, 2026</p>
 </section>
 
-<section class="slide" data-title="Projects 2 and 3: Korean texts" data-time="1.5">
+<section class="slide" data-title="Projects 2 and 3: Korean texts" data-time="1">
   <header class="head">
     <p class="kicker">Next steps · Korean studies research</p>
     <h2 class="title">AI to open Korean literature, culture and history as <em>searchable</em> data</h2>
@@ -630,5 +664,27 @@
 
 <script src="engine/icons.js?v=1"></script>
 <script src="engine/deck.js?v=1"></script>
+<script>
+/* robot video: plays muted when its slide is on screen, click toggles sound, cue cards follow the clip */
+(function(){
+  var v=document.querySelector('.x-vid video'); if(!v) return;
+  var box=v.closest('.x-vid'), img=box.querySelector('.vw img'), cues=box.querySelectorAll('.cue');
+  v.poster=img.getAttribute('src');
+  v.addEventListener('click',function(e){
+    var r=v.getBoundingClientRect(); if(e.clientY>r.bottom-r.height*0.14) return;  /* leave the control bar alone */
+    e.preventDefault(); v.muted=!v.muted; if(v.paused) v.play();
+  });
+  v.addEventListener('timeupdate',function(){
+    cues.forEach(function(c){ var a=+c.dataset.from,b=+c.dataset.to; c.classList.toggle('on',v.currentTime>=a&&v.currentTime<b); });
+  });
+  if(!document.body.classList.contains('mode-deck')) return;
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.intersectionRatio>0.6){ v.currentTime=0; v.muted=true; var p=v.play(); if(p) p.catch(function(){}); }
+      else v.pause();
+    });
+  },{threshold:[0,0.6,0.9]}).observe(v);
+})();
+</script>
 </body>
 </html>
