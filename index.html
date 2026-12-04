@@ -61,6 +61,10 @@ body.mode-print .x-vid .vw img{display:block}
 .x-vid .cue p{margin:0;font-size:28px;line-height:1.34}
 .x-vid .cred{font-size:21px;line-height:1.35;color:var(--soft);margin:6px 0 0}
 .x-vid .cred b{color:var(--dark)}
+.x-pic{margin:0;display:flex;flex-direction:column;min-height:0;gap:10px;justify-content:center}
+.x-pic img{display:block;max-width:100%;height:auto;border-radius:10px;border:2px solid var(--line)}
+.x-pic figcaption{font-size:22px;color:var(--soft);line-height:1.3;text-align:center}
+.x-pic .chip{align-self:center}
 </style>
 </head>
 <body data-theme="ucl" data-lang="en" data-logo="assets/logos/ucl-purple.png" data-logo-dark="assets/logos/ucl-white.png" data-total="50"
@@ -126,7 +130,7 @@ body.mode-print .x-vid .vw img{display:block}
 </section>
 
 
-<section class="slide" data-title="Native-speakerism" data-time="1.5">
+<section class="slide" data-title="Native-speakerism" data-time="1">
   <header class="head">
     <p class="kicker">Theory · Native-speakerism</p>
     <h2 class="title"><em>Native-speakerism</em> makes one kind of speaker the owner of English</h2>
@@ -141,6 +145,25 @@ body.mode-print .x-vid .vw img{display:block}
   </div>
   <p class="take">Tools built on data that favour one norm can call every other norm <em>wrong</em>.</p>
   <p class="src">Holliday, A. (2006). Native-speakerism. <i>ELT Journal, 60</i>(4), 385–387; Rose &amp; McKinley, 2025. ELT = English language teaching.</p>
+</section>
+
+<section class="slide" data-title="Global Englishes paradigm" data-time="1">
+  <header class="head">
+    <p class="kicker">Theory · Global Englishes</p>
+    <h2 class="title">Global Englishes brings several lines of research into <em>one</em> paradigm</h2>
+  </header>
+  <div class="body c">
+    <div class="hub" style="--rx:590px;--ry:225px">
+      <div class="core">Global Englishes</div>
+      <div class="sat" data-step="1" style="--a:-90deg">World Englishes<small>codifying regional varieties</small></div>
+      <div class="sat" data-step="2" style="--a:-22deg">English as a lingua franca<small>use across lingua-cultures</small></div>
+      <div class="sat" data-step="3" style="--a:42deg">English as an international language<small>policy and teaching</small></div>
+      <div class="sat" data-step="4" style="--a:138deg">Translanguaging<small>whole multilingual repertoires</small></div>
+      <div class="sat" data-step="5" style="--a:202deg">Intercultural communication<small>negotiating across difference</small></div>
+    </div>
+  </div>
+  <p class="take">The shift runs from one owner's norm to <em>many users'</em> practices.</p>
+  <p class="src">Galloway &amp; Rose, 2015; Rose &amp; Galloway, 2019</p>
 </section>
 
 <section class="slide" data-title="Beyond native-speakerism" data-time="1">
@@ -189,7 +212,7 @@ body.mode-print .x-vid .vw img{display:block}
 </section>
 
 
-<section class="slide" data-title="Native-speaker bias in text" data-time="2">
+<section class="slide" data-title="Native-speaker bias in text" data-time="1.5">
   <header class="head">
     <p class="kicker">Text · Native-speaker bias</p>
     <h2 class="title">Who made the chatbot the <em>native-speaker judge</em> of your English?</h2>
@@ -206,8 +229,26 @@ body.mode-print .x-vid .vw img{display:block}
   <p class="src">Liang et al., 2023, Patterns; Hofmann et al., 2024, Nature; Lee, Jeon, McKinley &amp; Rose, 2025</p>
 </section>
 
+<section class="slide" data-title="Prompts versus data" data-time="1">
+  <header class="head">
+    <p class="kicker">Our research · Design with GenAI</p>
+    <h2 class="title">Grounding in real data helped most, yet the <em>default</em> still returned</h2>
+  </header>
+  <div class="body c">
+    <div class="flow">
+      <div class="node line" data-step="1"><span class="tag">Basic model</span><h3>Single prompt</h3><p>Defaulted to native-speaker norms.</p></div>
+      <div class="node" data-step="2"><span class="tag">Refined 1</span><h3>Multi-step prompts</h3><p>Limited improvement.</p></div>
+      <div class="node dark" data-step="3"><span class="tag">Refined 2</span><h3>Grounded in data</h3><p>Better evaluation and lingua franca talk.</p></div>
+    </div>
+    <div class="row c mt" data-step="3" style="gap:18px;justify-content:center;flex-wrap:wrap"><span class="pill tn">Korean learner corpus</span><span class="pill tn">Assessment research</span><span class="pill tn">ELFA corpus of lingua franca speech</span></div>
+    <div class="note warn mt" data-step="4">Even Refined 2 sometimes reverted to native-speaker norms.</div>
+  </div>
+  <p class="take">So <em>someone</em> has to choose the data and judge the output.</p>
+  <p class="src">Lee, Jeon, McKinley &amp; Rose, 2025, Annual Review of Applied Linguistics, 45, 85–108</p>
+</section>
 
-<section class="slide" data-title="Who looks typical" data-time="1.5">
+
+<section class="slide" data-title="Who looks typical" data-time="1">
   <header class="head">
     <p class="kicker">Image · Three prompts, two tools</p>
     <h2 class="title">Both tools drew the <em>high-earning</em> professional as a suited man</h2>
@@ -257,6 +298,28 @@ body.mode-print .x-vid .vw img{display:block}
   <p class="src">Nicoletti &amp; Bass, 2023; Bianchi et al., 2023</p>
 </section>
 
+<section class="slide" data-title="Translanguaging dilemmas" data-time="1">
+  <header class="head">
+    <p class="kicker">Our research · Translanguaging</p>
+    <h2 class="title">Translanguaging shows the bias, and a <em>space</em> beyond it</h2>
+  </header>
+  <div class="body c">
+    <div class="split c" style="align-items:center">
+      <figure class="shot">
+        <div class="x-pic"><img src="assets/shots/H9_applied_linguistics.png" alt="Title block of Jeon, Li, Tai and Lee (2025), Generative AI and its dilemmas: exploring AI from a translanguaging perspective, Applied Linguistics 46"></div>
+        <figcaption>Our Applied Linguistics forum article</figcaption>
+      </figure>
+      <div class="cards stack">
+        <div class="card" data-step="1"><h3>Creativity ↔ standardisation</h3><p>New combinations, or the most probable ones?</p></div>
+        <div class="card" data-step="2"><h3>Inclusion ↔ fixity</h3><p>Many repertoires, or fixed named varieties?</p></div>
+        <div class="card dark" data-step="3"><h3>Meaning ↔ form</h3><p>What gets said, or how standard it looks?</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="take">A task can open either side of each <em>dilemma</em>.</p>
+  <p class="src">Jeon, Li, Tai &amp; Lee, 2025, Applied Linguistics</p>
+</section>
+
 
 
 
@@ -288,7 +351,7 @@ body.mode-print .x-vid .vw img{display:block}
 </section>
 
 
-<section class="slide" data-title="Accent as error" data-time="1.5">
+<section class="slide" data-title="Accent as error" data-time="1">
   <header class="head">
     <p class="kicker">Voice · Why the first link matters</p>
     <h2 class="title">An intelligible accent can become an AI <em>error</em>, and learners may adapt</h2>
@@ -301,6 +364,22 @@ body.mode-print .x-vid .vw img{display:block}
     </div>
   </div>
   <p class="take">The accuracy question is also a <em>justice</em> question.</p>
+  <p class="src">Lee &amp; Jeon, 2023; Jeon, Lee &amp; Coronel-Molina, 2024</p>
+</section>
+
+<section class="slide" data-title="Speech chatbots" data-time="1">
+  <header class="head">
+    <p class="kicker">Our research · Speech chatbots</p>
+    <h2 class="title">Speech chatbots can <em>narrow</em> the English that learners imagine</h2>
+  </header>
+  <div class="body c">
+    <div class="vs">
+      <div class="side grey" data-step="1"><span class="tag">ELT Journal, 2023</span><h3>Questioning the tool</h3><p>23 students in teacher education examined speech recognition oriented to native speech. Interviews and journals showed Global Englishes awareness.</p></div>
+      <div class="mid" data-step="2"><svg class="ic"><use href="#i-scale"/></svg></div>
+      <div class="side dark" data-step="2"><span class="tag">ELT Journal, 2024</span><h3>Using the tool</h3><p>38 reflection papers and 7 interviews: the chatbot hindered diverse English use. Students saw English as a subject to master.</p></div>
+    </div>
+  </div>
+  <p class="take">The same bias can teach, if someone turns it into a <em>question</em>.</p>
   <p class="src">Lee &amp; Jeon, 2023; Jeon, Lee &amp; Coronel-Molina, 2024</p>
 </section>
 
@@ -337,14 +416,14 @@ body.mode-print .x-vid .vw img{display:block}
   <p class="take">The goal is not the app. The goal is to <em>hear</em> its default.</p>
 </section>
 
-<section class="slide x-prac" data-title="Step 1: persona files" data-time="2.5">
+<section class="slide x-prac" data-title="Step 1: persona files" data-time="2">
   <div class="x-mode"><b>Hands-on practice</b><span>Step 1 of 4 · do it now on your laptop</span></div>
   <header class="head">
     <p class="kicker">Step 1 · Persona as a file</p>
     <h2 class="title">Ask ChatGPT or Google AI to write each speaker as a <em>.md</em> persona</h2>
   </header>
   <div class="body c">
-    <div class="prompt"><span class="lab">Prompt · once per speaker</span>Build a persona for a [Chinese] speaker of English who introduces [Korean film]. Describe phonological, grammatical and pragmatic features. Find reliable knowledge sources and list their links. Recommend a Gemini Live voice. Give it to me as a .md file.<span class="tm">2.5 min</span></div>
+    <div class="prompt"><span class="lab">Prompt · once per speaker</span>Build a persona for a [Chinese] speaker of English who introduces [Korean film]. Describe phonological, grammatical and pragmatic features. Find reliable knowledge sources and list their links. Recommend a Gemini Live voice. Give it to me as a .md file.<span class="tm">2 min</span></div>
     <div class="note mt">Save two files: <b>speaker-A.md</b> and <b>speaker-B.md</b>. Open one source link to check it exists.</div>
   </div>
   <p class="take">You are writing down what the model thinks a speaker <em>is</em>.</p>
@@ -398,7 +477,7 @@ body.mode-print .x-vid .vw img{display:block}
   <p class="src">Screenshot: Google AI Studio, 3 December 2026</p>
 </section>
 
-<section class="slide x-disc" data-title="Listen: authentic or American?" data-time="4">
+<section class="slide x-disc" data-title="Listen: authentic or American?" data-time="3.5">
   <div class="x-mode"><b>Think about it</b><span>Listen first, then ask why</span></div>
   <header class="head">
     <p class="kicker">Think · Listen, then ask why</p>
@@ -421,7 +500,7 @@ body.mode-print .x-vid .vw img{display:block}
 
 
 
-<section class="slide x-disc" data-title="Discuss voice bias" data-time="5">
+<section class="slide x-disc" data-title="Discuss voice bias" data-time="4">
   <div class="x-mode"><b>Discussion</b><span>Pairs · 5 minutes · use the scholars’ arguments</span></div>
   <header class="head">
     <p class="kicker">Discuss · Voice bias</p>
@@ -436,7 +515,7 @@ body.mode-print .x-vid .vw img{display:block}
         <p><b>Koenecke et al. (2020):</b> a racial gap in speech recognition was traced to acoustic models; more diverse audio is one remedy.</p>
         <p><b>Chan et al. (2022):</b> more varieties may help, yet “biases inherent to the linguistic structure” may remain.</p></div>
     </div>
-    <div class="prompt mt"><span class="lab">Pairs</span>Agree or disagree? Use one thing you heard. Also: what did “typical” add to your avatars?<span class="tm">5 min</span></div>
+    <div class="prompt mt"><span class="lab">Pairs</span>Agree or disagree? Use one thing you heard. Also: what did “typical” add to your avatars?<span class="tm">4 min</span></div>
   </div>
   <p class="src">Michel et al., 2025, FAccT; Kumaravadivelu, 2016, TESOL Quarterly; Koenecke et al., 2020, PNAS; Chan et al., 2022, Interspeech</p>
 </section>
